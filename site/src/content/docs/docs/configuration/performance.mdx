@@ -34,7 +34,19 @@ These are on for every host, without `tuning.enable`:
 - BBR congestion control with the fq qdisc (`tcp_bbr` is loaded), and TCP MTU probing. Each sysctl is set with `lib.mkDefault`.
 - The kyber I/O scheduler on whole non-rotational disks (`nvme*`, `sd*`, `mmcblk*`, `vd*`). Partitions, loop, zram, dm and zoned disks are not matched. Kyber holds a read latency target, so interactive reads stay fast while a large build or copy fills the disk queue.
 
-- `marchyo.performance.kyber.enable` (`bool`, default `true`): add the kyber udev rule.
+- The bfq I/O scheduler on rotational `sd*` disks, from the same rule set.
+- A dirty page cache cap on slow disks: 16 MiB for USB disks, 256 MiB for other removable disks, rotational disks and MMC cards. A large copy to a USB stick no longer stalls the desktop, and little is left unwritten when the copy ends.
+- No proactive memory compaction and no watermark boost (`vm.compaction_proactiveness = 0`, `vm.watermark_boost_factor = 0`).
+- With zram swap: no swap readahead (`vm.page-cluster = 0`) and no zswap (`zswap.enabled=0`).
+- A 10 second stop timeout for system and user units (`DefaultTimeoutStopSec`), and an open-file limit of 2048 soft and 2097152 hard for system units (`DefaultLimitNOFILE`).
+- Core files under `/var/lib/systemd/coredump` expire after three days.
+- On a desktop, no watchdogs: `kernel.nmi_watchdog = 0`, the `nowatchdog` kernel parameter, and the `iTCO_wdt`, `sp5100_tco` and `wdat_wdt` modules are blacklisted. A headless host keeps them.
+
+- `marchyo.performance.kyber.enable` (`bool`, default `true`): add the kyber and bfq udev rules.
+- `marchyo.performance.writebackLimits.enable` (`bool`, default `true`): add the dirty page cache caps.
+- `marchyo.performance.watchdog.enable` (`bool`, default `!marchyo.desktop.enable`): keep the NMI and hardware watchdogs.
+
+Each sysctl and manager setting is set with `lib.mkDefault`, so a host value wins.
 
 With `tuning.nvme.enable`, NVMe disks get mq-deadline instead of kyber, and kyber keeps the other disks.
 mq-deadline is ioprio-aware, so idle-class nix builds and bees yield disk I/O to interactive work.
@@ -49,13 +61,13 @@ toggle stays off and must be opted into explicitly.
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `marchyo.performance.tuning.enable` | `bool` | `false` | Master switch; enables the safe sub-toggles below |
+| `marchyo.performance.tuning.enable` | `bool` | `false` | Master switch; enables the safe sub-toggles below and sets the SATA link power policy to `max_performance` |
 | `marchyo.performance.tuning.network.enable` | `bool` | follows `enable` | TCP Fast Open, window scaling, larger socket buffers and backlogs |
 | `marchyo.performance.tuning.nvme.enable` | `bool` | follows `enable` | NVMe udev tuning: mq-deadline scheduler, larger read-ahead and max request size |
 | `marchyo.performance.tuning.memory.enable` | `bool` | follows `enable` | Swappiness 10 (180 while zram swap is on), keep FS metadata cached, byte-based dirty-page thresholds |
 | `marchyo.performance.tuning.memory.dirtyBytes` | `positive int` | `268435456` | `vm.dirty_bytes` (256 MiB) — synchronous writeback threshold |
 | `marchyo.performance.tuning.memory.dirtyBackgroundBytes` | `positive int` | `67108864` | `vm.dirty_background_bytes` (64 MiB) — background writeback threshold |
-| `marchyo.performance.tuning.hugePages.enable` | `bool` | follows `enable` | Transparent huge pages on request (`transparent_hugepage=madvise`) |
+| `marchyo.performance.tuning.hugePages.enable` | `bool` | follows `enable` | Transparent huge pages on request (`transparent_hugepage=madvise`), defragmentation `defer+madvise`, khugepaged `max_ptes_none = 409` |
 | `marchyo.performance.tuning.compute.enable` | `bool` | `false` | Relaxed PAM limits (memlock/rtprio/nofile/nproc) for trusted compute hosts |
 
 With the memory toggle on, `vm.swappiness` is 180 and `vm.watermark_scale_factor` is 125 while `zramSwap` is enabled (marchyo's default), because compressed RAM is the cheap tier. With zram swap off, swappiness is 10 and the watermark factor stays at the kernel default. All values are `lib.mkDefault`; `vm.min_free_kbytes` is 524288 either way.

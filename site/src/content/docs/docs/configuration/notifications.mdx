@@ -103,6 +103,16 @@ marchyo.notifications.unitFailures.ignore = [
 ];
 ```
 
+## Long commands
+
+Ghostty sends a notification when a command ends after `afterSeconds` or more and its
+window is not focused.
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `marchyo.notifications.longCommands.enable` | `bool` | `true` | Notify when a long command ends in an unfocused Ghostty window |
+| `marchyo.notifications.longCommands.afterSeconds` | `positive int` | `10` | Shortest run time that sends the notification |
+
 ## Per-sender rules
 
 `marchyo.notifications.rules` is a list of rules matched on a notification's
