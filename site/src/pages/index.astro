@@ -31,28 +31,10 @@ import Base from '../layouts/Base.astro';
     </section>
 
     <section class="man__section">
-      <h2 class="man__h">SYNOPSIS</h2>
-      <div class="man__body">
-        <div class="chip-row">
-          <button class="copy-chip" data-copy="synopsis-block">⧉ copy</button>
-          <button
-            class="copy-chip"
-            data-copy="synopsis-block"
-            data-copy-ai="Bootstrap commands for Marchyo (NixOS flake):"
-            data-copy-lang="bash">» copy for ai</button>
-        </div>
-        <div class="ds-term">
-          <div class="ds-term__title">you@myhost — bash</div>
-          <div class="ds-term__body" id="synopsis-block">
-            <div class="ds-term__entry">
-              <div class="ds-term__line"><span class="ds-term__chev">❯</span><span class="ds-term__cmd">nix flake init -t github:Jylhis/marchyo#workstation</span></div>
-              <p class="ds-term__out"><span style="color:var(--color-status-ok)">✓</span> wrote flake.nix — desktop, development, users pre-wired</p>
-            </div>
-            <div class="ds-term__entry">
-              <div class="ds-term__line"><span class="ds-term__chev">❯</span><span class="ds-term__cmd">sudo nixos-rebuild switch --flake .#myhost</span><span class="ds-caret" aria-hidden="true"></span></div>
-            </div>
-          </div>
-        </div>
+      <h2 class="man__h">GET STARTED</h2>
+      <div class="man__prose">
+        <p><a href="/manual/02-getting-started/">Try Marchyo</a> in a virtual machine,
+          add it to an existing NixOS system, or start from a fresh installation.</p>
       </div>
     </section>
 
