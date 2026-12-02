@@ -7,41 +7,15 @@ Marchyo includes a workstation template that provides a complete developer setup
 
 ## Getting started
 
-### 1. Initialize the template
+Choose an installation path in [Getting Started](/manual/02-getting-started/).
+The `workstation` template is an x86_64 starting point for your own flake. Use
+`nix flake init -t github:Jylhis/marchyo#workstation` in an empty directory to
+inspect its `flake.nix` and `configuration.nix`.
 
-```bash
-nix flake init -t github:Jylhis/marchyo#workstation
-```
-
-### 2. Generate hardware configuration
-
-```bash
-nixos-generate-config --show-hardware-config > hardware-configuration.nix
-```
-
-### 3. Customize `configuration.nix`
-
-Edit the generated configuration:
-
-- Change `networking.hostName` to your workstation name
-- Update `marchyo.users.developer` with your details
-- Set `marchyo.timezone` / `marchyo.defaultLocale` if the defaults
-  (`Europe/Zurich`, `en_US.UTF-8`) don't fit
-- Development tooling is a single switch — set
-  `marchyo.development.enable = false` if you don't want it
-
-### 4. Test in a VM (optional)
-
-```bash
-nixos-rebuild build-vm --flake .#workstation
-./result/bin/run-workstation-vm
-```
-
-### 5. Build and switch
-
-```bash
-sudo nixos-rebuild switch --flake .#workstation
-```
+Supply the hardware configuration the template imports before building. Review
+the example account, bootloader, and `system.stateVersion` before deploying it.
+The `workstation` output name in `flake.nix` stays the same when you change
+`networking.hostName`.
 
 ## What's included
 
@@ -140,3 +114,5 @@ wayland.windowManager.hyprland.settings.env = [
 nix flake update
 sudo nixos-rebuild switch --flake .#workstation
 ```
+
+{/* Assisted-by: Codex:gpt-6 */}

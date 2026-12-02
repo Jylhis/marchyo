@@ -1,90 +1,62 @@
 ---
-title: Quick Start
-description: Get up and running with Marchyo in minutes
+title: Add to existing NixOS
+description: Add Marchyo to an existing NixOS system and test it before switching.
 ---
 
-## Option 1: Use the workstation template
+Use an existing NixOS configuration managed with a flake. If you want to see the
+desktop first, follow [Try in a VM](/docs/guides/try-in-a-vm/).
 
-The fastest way to get started is with the built-in template:
+## Add Marchyo to your host
+
+1. Add `inputs.marchyo.url = "github:Jylhis/marchyo";` to your existing
+   `flake.nix`. Include `marchyo` in the arguments to `outputs`.
+2. Change your host's constructor from `nixpkgs.lib.nixosSystem` to
+   `marchyo.lib.mkNixosSystem` and keep its existing module list and
+   `specialArgs`. Marchyo supplies its own pinned nixpkgs unstable and imports
+   Home Manager. If your module list already imports the Home Manager NixOS
+   module, remove the duplicate import and keep your user modules. Review
+   overlays and modules tied to your previous nixpkgs revision.
+3. Add the following settings to your existing host module. Use your existing
+   NixOS login name in place of `alice`. Marchyo applies its user configuration
+   to that account and grants it the `wheel` and `networkmanager` groups.
+
+```nix
+marchyo.desktop.enable = true;
+marchyo.users.alice = {
+  fullname = "Your Name";
+  email = "you@example.com";
+};
+```
+
+Keep your hardware imports, filesystem and bootloader settings,
+`system.stateVersion`, and existing account authentication. Review desktop and
+display-manager settings you already define, since they can conflict with a
+second desktop setup. If you use Git, add new module files to the index so Nix
+can see them.
+
+## Build and test
+
+Use your flake's existing host output name in place of `myhost`. Run these
+commands from the directory containing the flake.
 
 ```bash
-nix flake init -t github:Jylhis/marchyo#workstation
+nixos-rebuild build --flake .#myhost
+sudo nixos-rebuild test --flake .#myhost
 ```
 
-This creates a complete configuration with desktop environment, development tools, and sensible defaults. See the [Workstation Template guide](/docs/guides/workstation-template/) for details.
+The first command builds the configuration. The second activates it for the
+current boot without making it the boot default. Save your work before
+activation because desktop services may restart. Log in with your existing
+account and try `Super + K` for shortcuts. A reboot returns to the previous boot
+default if you need to recover.
 
-## Option 2: Add to an existing flake
+When you're satisfied, make the configuration the boot default:
 
-Add Marchyo as your only input and build with `marchyo.lib.mkNixosSystem`. It
-selects nixpkgs (unstable),
-home-manager, overlay and marchyo modules automatically — you supply
-only your own config modules.
-
-```nix
-{
-  inputs.marchyo.url = "github:Jylhis/marchyo";
-
-  outputs = { marchyo, ... }: {
-    nixosConfigurations.myhost = marchyo.lib.mkNixosSystem {
-      system = "x86_64-linux";
-      modules = [
-        ./hardware-configuration.nix
-        {
-          marchyo.desktop.enable = true;
-          marchyo.development.enable = true;
-          marchyo.users.myuser = {
-            fullname = "Your Name";
-            email = "your.email@example.com";
-          };
-        }
-      ];
-    };
-  };
-}
+```bash
+sudo nixos-rebuild switch --flake .#myhost
 ```
 
-:::note
-You can still import `marchyo.nixosModules.default` into your own
-`nixpkgs.lib.nixosSystem` call, but then you must pick the right nixpkgs per
-system yourself. The raw `marchyo.inputs.nixpkgs` passthrough is always
-**unstable**; for a system-correct, overlay-applied package set use
-`marchyo.legacyPackages.<system>`.
-:::
+See [Updating](/manual/10-updating/) for rolling back and
+[Feature Flags](/docs/configuration/feature-flags/) for optional stacks.
 
-## Home Manager only?
-
-Not supported. marchyo's Home Manager modules read the NixOS options
-(`osConfig.marchyo.*`) as their single source of truth, so they only evaluate
-under the marchyo NixOS module, which imports them for every `marchyo.users`
-entry.
-
-## Minimal example
-
-A minimal configuration that enables only the desktop environment:
-
-```nix
-{
-  marchyo.desktop.enable = true;
-  marchyo.users.myuser = {
-    fullname = "Your Name";
-    email = "you@example.com";
-  };
-}
-```
-
-Enabling `marchyo.desktop.enable` automatically enables media and office applications via cascading defaults. You can override any of these:
-
-```nix
-{
-  marchyo.desktop.enable = true;
-  marchyo.media.enable = false;   # Override: disable media apps
-}
-```
-
-## Next steps
-
-- [Feature Flags](/docs/configuration/feature-flags/) — Learn about the available feature groups
-- [User Configuration](/docs/configuration/users/) — Configure user accounts
-- [Theming](/docs/configuration/theming/) — Customize the look and feel
-- [Keyboard](/docs/configuration/keyboard/) — Set up keyboard layouts and input methods
-- [Keybindings & Navigation](/manual/07-hotkeys/) — The desktop hotkeys you'll use every day
+{/* Assisted-by: Codex:gpt-6 */}

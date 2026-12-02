@@ -98,6 +98,7 @@ export default defineConfig({
         {
           label: 'Guides',
           items: [
+            'docs/guides/try-in-a-vm',
             'docs/guides/installation',
             'docs/guides/workstation-template',
             'docs/guides/migration',

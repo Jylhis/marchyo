@@ -1,0 +1,29 @@
+---
+title: Try in a VM
+description: Launch the Marchyo reference desktop on x86_64 Linux.
+---
+
+Use an x86_64 Linux host with Nix, flakes enabled, an active graphical session,
+and access to `/dev/kvm`. The guest is configured with 4 GiB of RAM and four
+virtual CPUs. Allow additional memory for the host and disk space for the Nix
+store and VM image.
+
+Run the demo from a disposable directory so the guest's disk stays separate from
+your other files.
+
+```bash
+mkdir -p marchyo-demo
+cd marchyo-demo
+nix run github:Jylhis/marchyo
+```
+
+Nix builds or downloads the system, then opens QEMU. At the guest login screen,
+use `developer` with the demo password `password`. These credentials are for
+this disposable guest.
+
+Press `Super + K` for the live shortcut list, `Super + R` for the launcher,
+and `Super + Return` for a terminal. See [Navigation](/manual/04-navigation/)
+to try switching workspaces. Shut down the guest through its system menu when
+you're finished.
+
+{/* Assisted-by: Codex:gpt-6 */}

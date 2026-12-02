@@ -57,6 +57,10 @@ The layout defines `fileSystems` and swap, so leave those out of
 `hardware-configuration.nix` (generate it with `nixos-generate-config
 --no-filesystems`).
 
+Put the [`marchyo.desktop` and `marchyo.users` settings](/docs/quickstart/#add-marchyo-to-your-host)
+in `configuration.nix`, together with a bootloader, `networking.hostName`,
+`system.stateVersion` and a password for your account, before you install.
+
 ## 4. Partition and install
 
 From the installer, with your flake checked out:
@@ -74,3 +78,11 @@ partition are the ones your system will mount.
 Marchyo does not export `diskoConfigurations` with example disks on purpose:
 running disko against one would wipe whatever disk the example names.
 :::
+
+## 5. First boot
+
+Reboot into the installed system and sign in at the Marchyo greeter with the
+account from `marchyo.users`. Open the [shortcut list](/manual/07-hotkeys/) with
+`Super + K`. Later changes follow the build, test and switch steps in
+[Add to existing NixOS](/docs/quickstart/#build-and-test), run from your flake
+checkout.
