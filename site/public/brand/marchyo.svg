@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180"
+     role="img" aria-labelledby="title">
+  <title id="title">Marchyo</title>
+  <style>
+    svg { color: #22201c; --accent: #eb0000; }
+    rect { fill: #f4efe4; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #ffa028; --accent: #ffa028; }
+      rect { fill: #0b0b0b; }
+    }
+  </style>
+  <rect width="720" height="180"/>
+  <g transform="translate(116 42) scale(3)"><path d="M3 3h26v26H3zM13 3v26m0-13h16" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M23 4h5v5h-5z" fill="var(--accent, #eb0000)"/></g>
+  <text x="250" y="111" fill="currentColor"
+        font-family="monospace" font-weight="bold" font-size="62">Marchyo</text>
+</svg>

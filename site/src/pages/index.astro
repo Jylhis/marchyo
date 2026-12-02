@@ -3,12 +3,12 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base
-  title="marchyo(7) — a modular NixOS configuration flake"
-  description="Marchyo is a modular NixOS configuration flake providing curated system and Home Manager configurations with sensible defaults."
+  title="Marchyo — a keyboard-first desktop for NixOS"
+  description="A keyboard-first NixOS desktop with Hyprland, a coordinated theme, and curated apps."
 >
   <header class="site-header">
     <div class="brand">
-      <span class="ds-mark">marchyo<span class="ds-mark__chevron"> ❯</span></span>
+      <span class="ds-mark"><img src="/favicon.svg" width="24" height="24" alt="" /> Marchyo</span>
       <span class="ds-status ds-status--experimental">experimental</span>
     </div>
     <nav class="site-nav">
@@ -27,7 +27,7 @@ import Base from '../layouts/Base.astro';
 
     <section class="man__section">
       <h2 class="man__h">NAME</h2>
-      <h1 class="man__name"><strong>marchyo</strong> — a modular NixOS configuration flake with sensible defaults</h1>
+      <h1 class="man__name"><strong>marchyo</strong> — a keyboard-first desktop for NixOS</h1>
     </section>
 
     <section class="man__section">
@@ -67,7 +67,7 @@ import Base from '../layouts/Base.astro';
 
     <section class="man__section">
       <h2 class="man__h">EXAMPLES</h2>
-      <p class="man__lead">The whole configuration. No separate nixpkgs input needed.</p>
+      <p class="man__lead">An excerpt from a host flake. See <a href="/docs/quickstart/">Add to existing NixOS</a> for the complete workflow.</p>
       <div class="man__body">
         <div class="chip-row">
           <button class="copy-chip" data-copy="example-block">⧉ copy</button>
@@ -173,7 +173,8 @@ outputs = &lbrace; marchyo, ... &rbrace;: &lbrace;
     margin: 0 auto;
     padding: 32px 24px 0;
   }
-  .brand { display: flex; align-items: baseline; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand .ds-mark { display: inline-flex; align-items: center; gap: 8px; }
   .site-header { flex-wrap: wrap; }
   .site-nav a { white-space: nowrap; }
   @media (pointer: coarse) {

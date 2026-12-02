@@ -1,4 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#b26e41"/>
-  <text x="16" y="23" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#faf6ef">m</text>
+  <style>
+    svg { color: #22201c; --accent: #eb0000; }
+    rect { fill: #f4efe4; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #ffa028; --accent: #ffa028; }
+      rect { fill: #0b0b0b; }
+    }
+  </style>
+  <rect width="32" height="32" rx="3"/>
+  <g><path d="M3 3h26v26H3zM13 3v26m0-13h16" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M23 4h5v5h-5z" fill="var(--accent, #eb0000)"/></g>
 </svg>

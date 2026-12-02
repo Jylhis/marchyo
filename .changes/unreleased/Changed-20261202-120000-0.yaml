@@ -1,0 +1,4 @@
+kind: Changed
+body: |-
+  The website uses the tiled-window mark for its favicon and homepage header, and link previews show the new Marchyo social card (`/brand/social.png`). The homepage points to Getting Started instead of listing bootstrap commands, and the docs add Try in a VM and a rewritten Add to existing NixOS guide.
+time: 2026-12-02T12:00:00.000000000Z
