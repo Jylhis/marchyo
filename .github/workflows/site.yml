@@ -5,11 +5,13 @@ on:
     paths:
       - site/**
       - manual/**
+      - templates/workstation/**
       - .github/workflows/site.yml
   pull_request:
     paths:
       - site/**
       - manual/**
+      - templates/workstation/**
       - .github/workflows/site.yml
   workflow_dispatch:
 permissions:

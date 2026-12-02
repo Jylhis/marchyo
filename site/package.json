@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-onboarding.mjs",
     "check": "astro check",
     "preview": "astro preview",
     "deploy": "wrangler deploy"
