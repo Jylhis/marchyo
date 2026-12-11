@@ -1,0 +1,4 @@
+kind: Changed
+body: |-
+  The flake's `nixConfig` lists the public build-cache-store cache `https://nix.j10s.io/jylhis` first, with its keys `nix.j10s.io-jylhis-1` and `jylhis.com`. The host cache list `modules/nixos/caches.json` is unchanged.
+time: 2026-12-11T12:00:00.000000000Z
