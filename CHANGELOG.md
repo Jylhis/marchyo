@@ -145,6 +145,7 @@ Entries before 2026-11 were reconstructed from git history (first commit 2025-09
 - Image picker: thumbnails fade in over a placeholder, show an error state, unload while off screen, and the preview stays loaded for 60 seconds.
 - The marchyo.org site builds with Astro 7.4.13, Starlight 0.42.11 and Wrangler 4.165, and takes `sharp` as a direct dependency. The Worker is named `marchyo` in `site/wrangler.jsonc`, matching the live Cloudflare Worker, and `marchyo.defaults.email` is documented as the mailto handler on the default apps page and in the manual.
 - The website uses the tiled-window mark for its favicon and homepage header, and link previews show the new Marchyo social card (`/brand/social.png`). The homepage points to Getting Started instead of listing bootstrap commands, and the docs add Try in a VM and a rewritten Add to existing NixOS guide.
+- The flake's `nixConfig` lists the public build-cache-store cache `https://nix.j10s.io/jylhis` first, with its keys `nix.j10s.io-jylhis-1` and `jylhis.com`. The host cache list `modules/nixos/caches.json` is unchanged.
 
 ### Removed
 
