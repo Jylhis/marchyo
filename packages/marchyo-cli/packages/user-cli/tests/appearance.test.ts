@@ -11,8 +11,10 @@ import {
   cornersChangeBase,
   cornersLua,
   declarativeAppearance,
+  followIconThemeVariant,
   fullscreenDesktopLua,
   gapsLua,
+  pairedIconTheme,
   transparencyChangeBase,
   transparencyLua,
 } from "../src/commands/appearance.ts";
@@ -196,4 +198,40 @@ test("theme corners --revert is accepted without a value", async () => {
     XDG_CONFIG_HOME: join(dir, "config"),
   });
   expect(r.code).toBe(0);
+});
+
+test("pairedIconTheme picks the installed light or dark sibling", () => {
+  const installed = ["Adwaita", "Papirus", "Papirus-Dark"];
+  expect(pairedIconTheme("Papirus-Dark", "light", installed)).toBe("Papirus");
+  expect(pairedIconTheme("Papirus", "dark", installed)).toBe("Papirus-Dark");
+  expect(pairedIconTheme("Papirus", "light", installed)).toBeNull();
+  expect(pairedIconTheme("Adwaita", "dark", installed)).toBeNull();
+  expect(pairedIconTheme("Missing-Dark", "light", installed)).toBeNull();
+});
+
+test("followIconThemeVariant writes the sibling of the live icon theme only", async () => {
+  const run = async (live: string, variant: "light" | "dark"): Promise<string[][]> => {
+    const execs: string[][] = [];
+    const ctx = {
+      exec: async (argv: string[]) => {
+        execs.push(argv);
+        return 0;
+      },
+    } as unknown as ChangeContext;
+    await followIconThemeVariant(
+      ctx,
+      variant,
+      async () => ({ code: 0, stdout: `'${live}'\n`, stderr: "" }),
+      () => ["Adwaita", "Papirus", "Papirus-Dark"],
+    );
+    return execs;
+  };
+  expect(await run("Papirus-Dark", "light")).toEqual([
+    ["dconf", "write", "/org/gnome/desktop/interface/icon-theme", "'Papirus'"],
+  ]);
+  expect(await run("Papirus", "dark")).toEqual([
+    ["dconf", "write", "/org/gnome/desktop/interface/icon-theme", "'Papirus-Dark'"],
+  ]);
+  expect(await run("Adwaita", "dark")).toEqual([]);
+  expect(await run("Papirus", "light")).toEqual([]);
 });

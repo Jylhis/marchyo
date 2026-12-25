@@ -10,10 +10,13 @@ import {
   type Runtime,
   type State,
   applyChange,
+  captureArgv,
   data,
+  dconfReadArgv,
   dconfResetArgv,
   dconfWriteArgv,
   gvariantString,
+  parseGvariantString,
   hyprctlEvalArgv,
   hyprlandAvailable,
   parseChangeFlags,
@@ -336,6 +339,41 @@ export async function setIconTheme(ctx: ChangeContext, name: string): Promise<vo
   } catch {
     // best-effort actuation
   }
+}
+
+const DARK_SUFFIX = "-Dark";
+
+// The installed light or dark sibling of an icon theme (Papirus and
+// Papirus-Dark), or null when the theme has none or already fits.
+export function pairedIconTheme(
+  current: string,
+  variant: "light" | "dark",
+  installed: string[],
+): string | null {
+  const base = current.endsWith(DARK_SUFFIX) ? current.slice(0, -DARK_SUFFIX.length) : current;
+  const wanted = variant === "dark" ? `${base}${DARK_SUFFIX}` : base;
+  return wanted !== current && installed.includes(wanted) ? wanted : null;
+}
+
+type Capture = typeof captureArgv;
+
+export async function followIconThemeVariant(
+  ctx: ChangeContext,
+  variant: "light" | "dark",
+  capture: Capture = captureArgv,
+  installed: () => string[] = installedIconThemes,
+): Promise<void> {
+  let current: string | null = null;
+  try {
+    const r = await capture(dconfReadArgv(ICON_THEME_KEY));
+    if (r.code === 0) current = parseGvariantString(r.stdout);
+  } catch {
+    // no dconf: fall back to the declared theme
+  }
+  current ??= declarativeAppearance().iconTheme;
+  if (current === null || current === "") return;
+  const paired = pairedIconTheme(current, variant, installed());
+  if (paired !== null) await setIconTheme(ctx, paired);
 }
 
 export const iconThemeChangeBase: ChangeSpec = {

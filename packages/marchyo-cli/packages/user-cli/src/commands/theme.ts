@@ -69,6 +69,7 @@ import type { Variant } from "@marchyo/core";
 import { writeGreeterTheme } from "@marchyo/core";
 import { mkdir, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { activateAppSurfaces } from "./theme-surfaces.ts";
+import { followIconThemeVariant } from "./appearance.ts";
 
 async function safeExec(
   ctx: ChangeContext,
@@ -147,6 +148,11 @@ async function updateDesktopPreference(
       `Cannot set the desktop preference for '${entry.name}'; check dconf and the user D-Bus session`,
       { cause },
     );
+  }
+  // An icon theme chosen with `marchyo theme icons` stays as chosen.
+  const state = await loadRuntimeState(runtimeStatePath());
+  if (state.overrides["appearance.iconTheme"] === undefined) {
+    await followIconThemeVariant(ctx, entry.variant);
   }
 }
 

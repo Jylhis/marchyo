@@ -55,6 +55,7 @@ function fixture(defaultVariant: "dark" | "light" = "dark") {
     dconf,
     `#!${process.execPath}
 if (process.env.DCONF_RESULT !== "0") process.exit(Number(process.env.DCONF_RESULT));
+if (process.argv[2] !== "write") process.exit(1);
 await Bun.write(process.env.HOME + "/preference", process.argv.at(-1));
 `,
   );

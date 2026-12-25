@@ -182,9 +182,11 @@ test("theme set swaps gtk css symlinks and the dconf color-scheme", async () => 
   expect(await Bun.file(`${env.XDG_CONFIG_HOME}/gtk-4.0/gtk.css`).text()).toBe(
     "/* light gtk */\n",
   );
-  // The dconf color-scheme flip follows the theme's polarity.
+  // The dconf color-scheme flip follows the theme's polarity; the icon theme
+  // is read to find its sibling and stays when dconf reports none.
   expect(await Bun.file(dconfLog).text()).toBe(
-    "write /org/gnome/desktop/interface/color-scheme 'prefer-light'\n",
+    "write /org/gnome/desktop/interface/color-scheme 'prefer-light'\n" +
+      "read /org/gnome/desktop/interface/icon-theme\n",
   );
 
   r = await run(["theme", "set", "alpha"], full);
@@ -193,6 +195,17 @@ test("theme set swaps gtk css symlinks and the dconf color-scheme", async () => 
     "/* dark gtk */\n",
   );
   expect(await Bun.file(dconfLog).text()).toContain("'prefer-dark'");
+
+  // An icon theme set by hand is not moved by a later theme switch.
+  await Bun.write(`${env.XDG_DATA_HOME}/icons/Fake/index.theme`, "Directories=16x16\n");
+  r = await run(["theme", "icons", "Fake"], full);
+  expect(r.code).toBe(0);
+  await Bun.write(dconfLog, "");
+  r = await run(["theme", "set", "beta"], full);
+  expect(r.code).toBe(0);
+  expect(await Bun.file(dconfLog).text()).toBe(
+    "write /org/gnome/desktop/interface/color-scheme 'prefer-light'\n",
+  );
 });
 
 test("theme set applies Hyprland colors through one hyprctl eval hl.config call", async () => {
