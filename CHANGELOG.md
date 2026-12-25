@@ -194,6 +194,7 @@ Entries before 2026-11 were reconstructed from git history (first commit 2025-09
 - Printers run driverless: USB printers are served through ipp-usb, and cups-browsed is off by default because its queues stuck at NO_DEST_FOUND while CUPS creates IPP Everywhere queues itself.
 - marchyo.performance.oom process names are matched anywhere in the comm name again, so an ignored program started through a Nix wrapper (.name-wrapped) stays protected from earlyoom
 - A key press or mouse movement turns a blanked display back on (`misc.key_press_enables_dpms` and `misc.mouse_move_enables_dpms`). The display stayed off when an idle inhibitor was released while the screen was blanked, because hypridle then skips the `on-resume` of its DPMS rule.
+- `nh-clean.service` is rate limited in the journal (200 lines per 30 seconds). A weekly clean wrote one line per deleted store path, about 14,000 in one boot.
 
 ### Security
 
