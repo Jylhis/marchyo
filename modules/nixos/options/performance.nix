@@ -49,9 +49,11 @@ in
         example = [ "llama-server" ];
         description = ''
           Process-name regex fragments earlyoom kills first. They are joined
-          into one anchored `--prefer '^(a|b)$'`. earlyoom matches the process
-          `comm` name (`/proc/<pid>/comm`, at most 15 characters), not the unit
-          or the command line, so a longer name never matches in full.
+          into one `--prefer '(a|b)'`. earlyoom searches the process `comm`
+          name (`/proc/<pid>/comm`, at most 15 characters), not the unit or the
+          command line. A fragment matches anywhere in the name, so `claude`
+          also covers the Nix wrapper name `.claude-wrapped`; write `^name$`
+          for an exact match.
 
           Setting this or `ignoreProcesses` also adds `--sort-by-rss`: the
           victim is the largest process, which frees memory in one kill.
@@ -71,7 +73,7 @@ in
         ];
         description = ''
           Process-name regex fragments earlyoom never kills, joined into one
-          anchored `--ignore '^(a|b)$'`. The `comm` rules of `preferProcesses`
+          `--ignore '(a|b)'`. The `comm` rules of `preferProcesses`
           apply. The example lists the session processes of a marchyo desktop
           (compositor, shell and audio stack); the default is empty.
         '';

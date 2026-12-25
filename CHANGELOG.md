@@ -192,6 +192,7 @@ Entries before 2026-11 were reconstructed from git history (first commit 2025-09
 - Ghostty loads a Ghostty-only GTK stylesheet that shrinks its tab bar font without changing the interface font of other GTK apps.
 - Hyprland sets `quirks:skip_non_kms_dmabuf_formats = false`, so a monitor that reconnects on DPMS wake no longer gets Mesa clients such as Ghostty and marchyo-shell disconnected by Hyprland 0.57.0.
 - Printers run driverless: USB printers are served through ipp-usb, and cups-browsed is off by default because its queues stuck at NO_DEST_FOUND while CUPS creates IPP Everywhere queues itself.
+- marchyo.performance.oom process names are matched anywhere in the comm name again, so an ignored program started through a Nix wrapper (.name-wrapped) stays protected from earlyoom
 
 ### Security
 
