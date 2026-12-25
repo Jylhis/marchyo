@@ -58,4 +58,12 @@ in
     OOMScoreAdjust = 500;
     OOMPolicy = "continue";
   };
+
+  # nh clean logs one line per deleted store path, tens of thousands per run.
+  systemd.services.nh-clean.serviceConfig =
+    lib.mkIf (!config.nix.gc.automatic && config.programs.nh.clean.enable)
+      {
+        LogRateLimitIntervalSec = "30s";
+        LogRateLimitBurst = 200;
+      };
 }

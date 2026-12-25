@@ -1,0 +1,4 @@
+kind: Fixed
+body: |-
+  `nh-clean.service` is rate limited in the journal (200 lines per 30 seconds). A weekly clean wrote one line per deleted store path, about 14,000 in one boot.
+time: 2026-11-23T10:00:03.000000000Z
