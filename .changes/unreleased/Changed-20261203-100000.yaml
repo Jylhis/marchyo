@@ -1,0 +1,4 @@
+kind: Changed
+body: |-
+  Headless hosts (`marchyo.desktop.enable = false`, the default) no longer enable NetworkManager, upower or power-profiles-daemon by default, so wpa_supplicant and ModemManager are gone too. Such a host now gets its network from the NixOS default (`networking.useDHCP`, dhcpcd) or from its own systemd-networkd. A headless host that relies on NetworkManager (Wi-Fi, NM profiles) sets `networking.networkmanager.enable = true`. Desktop hosts keep the same values; fwupd stays on for both.
+time: 2026-12-03T10:00:00.000000000Z
