@@ -236,6 +236,8 @@ test("detectCodes ignores dates, prices, years and product names", () => {
     "Your code expires in 10 minutes",
     "Verify your email by 2026",
     "Code 12.50 discount",
+    "Order confirmation #482913",
+    "Please confirm ticket #4829",
     "",
   ];
   for (const text of cases)

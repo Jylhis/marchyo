@@ -1,0 +1,4 @@
+kind: Fixed
+body: |-
+  Notification code detection no longer offers a reference number after `#` (such as `Order confirmation #482913`) as a verification code.
+time: 2026-12-05T12:00:01.000000000Z

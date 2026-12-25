@@ -100,9 +100,10 @@ function unreadCount(history) {
 // Verification codes. A shape alone is also an order number, a port or a year,
 // so a code only counts when the sender's own words (any common language) sit
 // next to it. ASCII words use \b; scripts without ASCII word boundaries are
-// matched as plain substrings.
+// matched as plain substrings. A run after "#" is a reference number ("Order
+// confirmation #482913"), not a code.
 var CODE_WORDS = new RegExp("\\b(?:code|codes|otp|one[\\s-]?time|verification|verify|passcode|pin|2fa|" + "two[\\s-]factor|security key|confirm(?:ation)?|código|codigo|codice|kode|kod|koodi\\w*|tunnus|" + "bestätigung\\w*|sicherheitscode|vahvistus\\w*|verifica\\w*|vérification)\\b" + "|验证码|驗證碼|認証|코드|인증|код|пароль|رمز", "i");
-var CODE_SHAPE = /(?:^|[^\w-])((?:[A-Za-z]-)?\d{2,4}[\s-]\d{2,5}|(?:[A-Za-z]-)?\d{4,8})(?![\w-])/g;
+var CODE_SHAPE = /(?:^|[^\w#-])((?:[A-Za-z]-)?\d{2,4}[\s-]\d{2,5}|(?:[A-Za-z]-)?\d{4,8})(?![\w-])/g;
 var CODE_ALNUM = /(?:^|[^\w-])([A-Z0-9]{5,8})(?![\w-])/g;
 var NEAR_BEFORE = 24;
 var NEAR_AFTER = 72;
