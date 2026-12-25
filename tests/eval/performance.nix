@@ -36,14 +36,15 @@
       && !(c.services.journald.settings.Journal ? SystemMaxUse)
       && !(c.services.journald.settings.Journal ? MaxRetentionSec);
 
-    # headless-tweaks-2: oom steering. One anchored regex per flag, no --avoid.
+    # headless-tweaks-2: oom steering. One unanchored regex per flag, so a
+    # wrapped binary (.name-wrapped) still matches. No --avoid.
     headless-tweaks-2.eval-performance-oom-args =
       c:
       [
         "--prefer"
-        "^(llama-server)$"
+        "(llama-server)"
         "--ignore"
-        "^(Hyprland|pipewire)$"
+        "(Hyprland|pipewire)"
         "--sort-by-rss"
       ] == c.services.earlyoom.extraArgs
       && c.services.earlyoom.freeSwapThreshold == 15

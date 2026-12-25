@@ -102,7 +102,7 @@ All of these are opt-in and leave the system unchanged at their defaults.
 
 ### Out-of-memory killer
 
-earlyoom runs by default. Steer its victim choice with process names. earlyoom matches the process `comm` name (at most 15 characters), so give names, not unit names or command lines. Each list becomes one anchored regex (`--prefer '^(a|b)$'`, `--ignore '^(a|b)$'`), and either list adds `--sort-by-rss` so the largest process dies first. `--avoid` is not used.
+earlyoom runs by default. Steer its victim choice with process names. earlyoom matches the process `comm` name (at most 15 characters), so give names, not unit names or command lines. Each list becomes one regex (`--prefer '(a|b)'`, `--ignore '(a|b)'`) that matches anywhere in the name, which also covers a Nix wrapper name such as `.claude-wrapped`; write `^name$` for an exact match. Either list adds `--sort-by-rss` so the largest process dies first. `--avoid` is not used.
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|

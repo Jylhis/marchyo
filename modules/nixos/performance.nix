@@ -8,7 +8,7 @@
 let
   cfg = config.marchyo.performance;
   inherit (cfg) oom;
-  anchored = names: "^(${lib.concatStringsSep "|" names})$";
+  joined = names: "(${lib.concatStringsSep "|" names})";
   steered = oom.preferProcesses != [ ] || oom.ignoreProcesses != [ ];
   mglruFile = "/sys/kernel/mm/lru_gen/min_ttl_ms";
 in
@@ -24,11 +24,11 @@ in
       services.earlyoom.extraArgs =
         lib.optionals (oom.preferProcesses != [ ]) [
           "--prefer"
-          (anchored oom.preferProcesses)
+          (joined oom.preferProcesses)
         ]
         ++ lib.optionals (oom.ignoreProcesses != [ ]) [
           "--ignore"
-          (anchored oom.ignoreProcesses)
+          (joined oom.ignoreProcesses)
         ]
         ++ [ "--sort-by-rss" ];
     })
