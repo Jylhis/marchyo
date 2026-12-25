@@ -675,7 +675,7 @@ ShellRoot {
                 if (!kitDropdown.open)
                     fail("Dropdown.openList did not open");
                 kitDropdown.pick(1);
-                if (kitDropdown.value !== "y" || kit.picks !== 1 || kitDropdown.open)
+                if (kitDropdown.chosen !== "y" || kit.picks !== 1 || kitDropdown.open)
                     fail("Dropdown.pick did not choose and close");
                 kitSearch.openList();
                 kitSearch.query = "os";

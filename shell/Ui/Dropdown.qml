@@ -9,7 +9,12 @@ FocusScope {
     id: root
 
     property var options: []
+    // The value the parent supplies. A pick does not assign it, so a parent
+    // binding stays alive; `chosen` is what the header shows.
     property string value: ""
+    property string picked: ""
+    property bool hasPicked: false
+    readonly property string chosen: root.hasPicked ? root.picked : root.value
     property string placeholderText: ""
     property bool searchable: false
     property int maxVisibleRows: 6
@@ -43,7 +48,7 @@ FocusScope {
 
     readonly property string currentLabel: {
         for (let i = 0; i < root.options.length; i++)
-            if (root.valueOf(root.options[i]) === root.value)
+            if (root.valueOf(root.options[i]) === root.chosen)
                 return root.labelOf(root.options[i]);
         return root.placeholderText;
     }
@@ -55,7 +60,7 @@ FocusScope {
         const opts = root.options;
         let idx = 0;
         for (let i = 0; i < opts.length; i++)
-            if (root.valueOf(opts[i]) === root.value)
+            if (root.valueOf(opts[i]) === root.chosen)
                 idx = i;
         root.cursor = idx;
         root.open = true;
@@ -82,10 +87,13 @@ FocusScope {
         if (index < 0 || index >= root.shown.length)
             return;
         const v = root.valueOf(root.shown[index]);
-        root.value = v;
+        root.picked = v;
+        root.hasPicked = true;
         root.closeList();
         root.activated(v);
     }
+
+    onValueChanged: root.hasPicked = false
 
     onShownChanged: root.cursor = root.shown.length > 0 ? 0 : -1
 
@@ -103,7 +111,7 @@ FocusScope {
             anchors.right: caret.left
             anchors.verticalCenter: parent.verticalCenter
             text: root.currentLabel
-            color: root.value.length > 0 ? Colors.text : Colors.textFaint
+            color: root.chosen.length > 0 ? Colors.text : Colors.textFaint
             elide: Text.ElideRight
             font.family: Style.fontFamily
             font.pixelSize: Style.fontSize
@@ -167,7 +175,7 @@ FocusScope {
                 height: root.rowHeight
                 flat: true
                 hot: rowMouse.containsMouse
-                selected: root.valueOf(modelData) === root.value
+                selected: root.valueOf(modelData) === root.chosen
                 focused: index === root.cursor
 
                 Text {
