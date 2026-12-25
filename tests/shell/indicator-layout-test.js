@@ -18,4 +18,12 @@ const started = M.positions([24, 24, 24], [true, true, false], true, [1]);
 assert.equal(started.offsets[1], revealed.offsets[1], "new active icon preserves existing target");
 assert.equal(started.offsets[0], 24);
 assert.deepEqual(M.positions([24, 24], [false, true], false).offsets, [24, 0]);
+const two = [{ widths: [24, 24], active: [false, true] }, { widths: [24, 24], active: [false, false] }];
+assert.deepEqual(M.revealMask(two, -1), [[true, true], [true, true]], "no bound reveals all");
+assert.deepEqual(M.revealMask(two, 72), [[true, true], [true, true]], "all fit");
+assert.deepEqual(M.revealMask(two, 30), [[true, true], [false, false]], "groups share one budget");
+assert.deepEqual(M.revealMask(two, 0), [[false, true], [false, false]], "active shows with no room");
+assert.deepEqual(M.revealMask([{ widths: [40, 10], active: [false, false] }], 20), [[false, false]],
+  "nothing is admitted after the first that does not fit");
+assert.deepEqual(M.revealMask([], 10), []);
 console.log("indicator-layout: passed");

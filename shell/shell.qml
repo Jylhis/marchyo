@@ -739,11 +739,22 @@ ShellRoot {
             // anchor. `center` (the clock by default) stays at the exact
             // middle; centerBegin grows leftwards from it and centerEnd
             // rightwards, so a widget that appears or resizes never moves the
-            // anchor. Ui/BarSection owns the per-entry Loaders, slot collapse
-            // (a hidden widget leaves no gap), and cluster-aware separators.
+            // anchor. A side group never draws inside the centre group: it
+            // gets the room up to it as `availableWidth`, which bounds the
+            // hover reveal of inactive indicators, and its frame clips a
+            // layout that is too wide even at rest. Ui/BarSection owns the
+            // per-entry Loaders, slot collapse (a hidden widget leaves no
+            // gap), and cluster-aware separators.
             Item {
+                id: barContent
                 anchors.fill: parent
                 property bool indicatorReveal: false
+
+                // Room for a side group beside the centre group, whose inner
+                // neighbour (centerBegin or centerEnd) is `inner` wide.
+                function sideRoom(inner: real): real {
+                    return Math.max(0, (barContent.width - centerSection.width) / 2 - inner - Style.barItemPad);
+                }
 
                 HoverHandler {
                     onHoveredChanged: {
@@ -761,16 +772,25 @@ ShellRoot {
                     onTriggered: parent.indicatorReveal = false
                 }
 
-                BarSection {
+                Item {
                     anchors.left: parent.left
-                    anchors.verticalCenter: parent.verticalCenter
-                    section: "left"
-                    screenName: barWin.screenName
-                    resolve: shell.componentFor
-                    configure: (item, entry) => shell.applyWidget(item, entry, barWin.screenName)
-                    capId: "marchyo.activeWindow"
-                    capFraction: 0.25
-                    barWidth: barWin.width
+                    height: parent.height
+                    width: Math.min(leftSection.implicitWidth, leftSection.availableWidth)
+                    clip: leftSection.implicitWidth > width
+
+                    BarSection {
+                        id: leftSection
+                        anchors.left: parent.left
+                        anchors.verticalCenter: parent.verticalCenter
+                        section: "left"
+                        screenName: barWin.screenName
+                        resolve: shell.componentFor
+                        configure: (item, entry) => shell.applyWidget(item, entry, barWin.screenName)
+                        capId: "marchyo.activeWindow"
+                        capFraction: 0.25
+                        barWidth: barWin.width
+                        availableWidth: barContent.sideRoom(centerBeginSection.width)
+                    }
                 }
 
                 BarSection {
@@ -783,6 +803,7 @@ ShellRoot {
                 }
 
                 BarSection {
+                    id: centerBeginSection
                     anchors.right: centerSection.left
                     anchors.verticalCenter: parent.verticalCenter
                     section: "centerBegin"
@@ -792,6 +813,7 @@ ShellRoot {
                 }
 
                 BarSection {
+                    id: centerEndSection
                     anchors.left: centerSection.right
                     anchors.verticalCenter: parent.verticalCenter
                     section: "centerEnd"
@@ -800,13 +822,22 @@ ShellRoot {
                     configure: (item, entry) => shell.applyWidget(item, entry, barWin.screenName)
                 }
 
-                BarSection {
+                Item {
                     anchors.right: parent.right
-                    anchors.verticalCenter: parent.verticalCenter
-                    section: "right"
-                    screenName: barWin.screenName
-                    resolve: shell.componentFor
-                    configure: (item, entry) => shell.applyWidget(item, entry, barWin.screenName)
+                    height: parent.height
+                    width: Math.min(rightSection.implicitWidth, rightSection.availableWidth)
+                    clip: rightSection.implicitWidth > width
+
+                    BarSection {
+                        id: rightSection
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        section: "right"
+                        screenName: barWin.screenName
+                        resolve: shell.componentFor
+                        configure: (item, entry) => shell.applyWidget(item, entry, barWin.screenName)
+                        availableWidth: barContent.sideRoom(centerEndSection.width)
+                    }
                 }
             }
         }

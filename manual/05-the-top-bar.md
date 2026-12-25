@@ -61,7 +61,8 @@ moves the clock.
   go forward or back. The tooltip shows artist and title.
 
 The next six segments form the **Indicators** cluster, one group between two rules.
-Each one hides until it has something to show.
+Each one hides until it has something to show. Move the pointer over the bar and the idle ones
+appear dimmed, as many as fit beside the centre of the bar.
 
 - **Screen recording**: a red icon while a recording runs. Click it to stop.
 - **Reminders**: a count, in the accent colour, while reminders you set with `marchyo reminder`

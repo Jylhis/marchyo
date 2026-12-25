@@ -1,0 +1,4 @@
+kind: Fixed
+body: |-
+  The bar's left and right groups stop at the centre group. Hovering a full bar reveals only the idle indicators that fit, and a layout that is too wide is clipped, so nothing is drawn over the clock.
+time: 2026-11-24T20:50:00.000000000Z
