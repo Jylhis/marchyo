@@ -355,6 +355,11 @@ in
               # A restarted marchyo-shell may take over a session lock that
               # its predecessor held (Services/Lock.qml stranded-lock recovery).
               allow_session_lock_restore = true;
+              # hypridle drops the DPMS rule's on-resume when an idle inhibitor
+              # is released while the screen is off, so input must wake the
+              # display by itself.
+              key_press_enables_dpms = true;
+              mouse_move_enables_dpms = true;
             };
             # tmux-style TUI grid: zero gaps unless marchyo.theme.appearance.gaps.
             general = {

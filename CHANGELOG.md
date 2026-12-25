@@ -193,6 +193,7 @@ Entries before 2026-11 were reconstructed from git history (first commit 2025-09
 - Hyprland sets `quirks:skip_non_kms_dmabuf_formats = false`, so a monitor that reconnects on DPMS wake no longer gets Mesa clients such as Ghostty and marchyo-shell disconnected by Hyprland 0.57.0.
 - Printers run driverless: USB printers are served through ipp-usb, and cups-browsed is off by default because its queues stuck at NO_DEST_FOUND while CUPS creates IPP Everywhere queues itself.
 - marchyo.performance.oom process names are matched anywhere in the comm name again, so an ignored program started through a Nix wrapper (.name-wrapped) stays protected from earlyoom
+- A key press or mouse movement turns a blanked display back on (`misc.key_press_enables_dpms` and `misc.mouse_move_enables_dpms`). The display stayed off when an idle inhibitor was released while the screen was blanked, because hypridle then skips the `on-resume` of its DPMS rule.
 
 ### Security
 

@@ -84,6 +84,17 @@ in
           (hyprConfig c).misc.allow_session_lock_restore or false == true
         ) "misc.allow_session_lock_restore is not true";
 
+      # Input wakes a blanked display without hypridle's on-resume, which
+      # hypridle skips after an idle inhibitor is released while idle.
+      eval-hyprland-input-enables-dpms =
+        c:
+        let
+          inherit (hyprConfig c) misc;
+        in
+        expect (
+          (misc.key_press_enables_dpms or false) && (misc.mouse_move_enables_dpms or false)
+        ) "misc.key_press_enables_dpms and misc.mouse_move_enables_dpms are not both true";
+
       eval-desktop-enables-services =
         cfg:
         cfg.programs.hyprland.enable
