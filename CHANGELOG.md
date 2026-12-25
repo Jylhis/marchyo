@@ -201,6 +201,7 @@ Entries before 2026-11 were reconstructed from git history (first commit 2025-09
 - The bar's left and right groups stop at the centre group. Hovering a full bar reveals only the idle indicators that fit, and a layout that is too wide is clipped, so nothing is drawn over the clock.
 - Notification code detection no longer offers a reference number after `#` (such as `Order confirmation #482913`) as a verification code.
 - A dropdown pick no longer overwrites the `value` binding of its parent.
+- A dropdown shows the parent's value again when the parent does not take the picked value, and drops a pick that leaves its options.
 
 ### Security
 

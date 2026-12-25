@@ -557,6 +557,8 @@ ShellRoot {
             property int picks: 0
             property int confirms: 0
             property string groupValue: "a"
+            property string dropdownValue: "x"
+            property bool dropdownFollows: true
 
             Button {
                 id: kitButton
@@ -594,8 +596,12 @@ ShellRoot {
                         label: "why"
                     }
                 ]
-                value: "x"
-                onActivated: kit.picks++
+                value: kit.dropdownValue
+                onActivated: v => {
+                    kit.picks++;
+                    if (kit.dropdownFollows)
+                        kit.dropdownValue = v;
+                }
             }
             SearchableDropdown {
                 id: kitSearch
@@ -677,6 +683,15 @@ ShellRoot {
                 kitDropdown.pick(1);
                 if (kitDropdown.chosen !== "y" || kit.picks !== 1 || kitDropdown.open)
                     fail("Dropdown.pick did not choose and close");
+                kit.dropdownValue = "x";
+                if (kitDropdown.chosen !== "x")
+                    fail("Dropdown lost its parent binding after a pick");
+                kit.dropdownFollows = false;
+                kitDropdown.pick(1);
+                kitDropdown.settlePick();
+                if (kitDropdown.chosen !== "x")
+                    fail("Dropdown kept a pick the parent did not take");
+                kit.dropdownFollows = true;
                 kitSearch.openList();
                 kitSearch.query = "os";
                 if (kitSearch.shown.length !== 2)

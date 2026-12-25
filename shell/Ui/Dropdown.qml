@@ -91,9 +91,29 @@ FocusScope {
         root.hasPicked = true;
         root.closeList();
         root.activated(v);
+        Qt.callLater(root.settlePick);
+    }
+
+    // After the parent handled `activated`, its value either became the pick
+    // (the local choice is redundant) or did not (the parent value shows).
+    function settlePick(): void {
+        if (root.hasPicked && root.value !== root.picked)
+            root.hasPicked = false;
+    }
+
+    function hasOption(v: string): bool {
+        for (let i = 0; i < root.options.length; i++)
+            if (root.valueOf(root.options[i]) === v)
+                return true;
+        return false;
     }
 
     onValueChanged: root.hasPicked = false
+
+    onOptionsChanged: {
+        if (root.hasPicked && !root.hasOption(root.picked))
+            root.hasPicked = false;
+    }
 
     onShownChanged: root.cursor = root.shown.length > 0 ? 0 : -1
 
