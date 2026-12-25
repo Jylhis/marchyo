@@ -41,5 +41,24 @@ function positions(widths, active, fixedRight, previous) {
     return { offsets, total };
 }
 
+// Which indicators a hover may show: one bool array per group of
+// { widths, active }. An active indicator always shows. Inactive ones are
+// admitted in layout order until one does not fit in `budget`, the width left
+// for them across all groups; a negative budget admits every one.
+function revealMask(groups, budget) {
+    let left = budget;
+    let full = false;
+    return groups.map(group => group.widths.map((width, i) => {
+        if (group.active[i] || budget < 0)
+            return true;
+        if (full || width > left) {
+            full = true;
+            return false;
+        }
+        left -= width;
+        return true;
+    }));
+}
+
 if (typeof module !== "undefined" && module.exports)
-    module.exports = { groupEntries, activeOrder, positions };
+    module.exports = { groupEntries, activeOrder, positions, revealMask };

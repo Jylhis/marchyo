@@ -197,6 +197,7 @@ Entries before 2026-11 were reconstructed from git history (first commit 2025-09
 - `nh-clean.service` is rate limited in the journal (200 lines per 30 seconds). A weekly clean wrote one line per deleted store path, about 14,000 in one boot.
 - GTK4 text (Nautilus and other GTK4 apps) renders unhinted with grayscale antialiasing: `modules/home/jylhis-theme.nix` sets the dconf keys `font-rendering`, `font-hinting` and `font-antialiasing`. The icon theme is Papirus with blue-grey folders (`Papirus-Dark` on the dark variant) instead of Adwaita.
 - A runtime theme switch moves the icon theme to its installed light or dark sibling (`Papirus` and `Papirus-Dark`), so a dark build switched to light no longer keeps the dark icon set.
+- The bar's left and right groups stop at the centre group. Hovering a full bar reveals only the idle indicators that fit, and a layout that is too wide is clipped, so nothing is drawn over the clock.
 
 ### Security
 

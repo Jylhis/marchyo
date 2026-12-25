@@ -7,6 +7,10 @@ import "../Commons/IndicatorLayout.js" as IndicatorLayout
 // One anchored section of the bar (left / center / right): a row of widget
 // slots driven by the ShellConfig layout entries for `section`.
 //
+// A side section is given `availableWidth`, the room up to the centre group.
+// The hover reveal of inactive indicators stays inside it (revealMasks); the
+// bar clips whatever a layout still overflows at rest.
+//
 // Slots collapse with their widget. Every conditional widget reports its own
 // visibility through a plain `shown` bool (media with no player, idle mic,
 // desktop battery, hidden theme until the first colors.json read, ...), and
@@ -99,6 +103,54 @@ RowLayout {
         return false;
     }
     readonly property bool indicatorsRevealed: root.barRevealed(root.parent)
+
+    // Width this section may take before it reaches the centre group; negative
+    // is unbounded. A hover reveals only the inactive indicators that fit.
+    property real availableWidth: -1
+
+    // A slot's indicator group reveal inputs, read through an untyped
+    // parameter: qmllint types repeater.itemAt() as QQuickItem.
+    function groupInputs(cell): var {
+        const group = cell ? cell.widget : null;
+        return {
+            widths: group ? group.naturalWidths : [],
+            active: group ? group.activeFlags : []
+        };
+    }
+
+    // Slot index -> reveal mask of that slot's indicator group. Every input is
+    // independent of the reveal state: separators count whether drawn or not,
+    // and indicators count at their natural width.
+    readonly property var revealMasks: {
+        const masks = {};
+        if (root.availableWidth < 0)
+            return masks;
+        const slots = [];
+        const groups = [];
+        let used = 0;
+        for (let k = 0; k < repeater.count; k++) {
+            const cell = repeater.itemAt(k);
+            const entry = root.entries[k];
+            if (!cell || !entry)
+                continue;
+            if (entry.indicators) {
+                const inputs = root.groupInputs(cell);
+                for (let i = 0; i < inputs.widths.length; i++)
+                    if (inputs.active[i])
+                        used += inputs.widths[i];
+                slots.push(k);
+                groups.push(inputs);
+            } else if (entry.id === BarLayout.SEPARATOR_ID) {
+                used += cell.implicitWidth;
+            } else if (root.cellShown(cell)) {
+                used += cell.width;
+            }
+        }
+        const result = IndicatorLayout.revealMask(groups, Math.max(0, root.availableWidth - used));
+        for (let g = 0; g < slots.length; g++)
+            masks[slots[g]] = result[g];
+        return masks;
+    }
 
     // A loaded widget's `shown` flag, read through an untyped parameter for the
     // reason given in the file comment. A widget with no `shown` property (a
@@ -291,6 +343,7 @@ RowLayout {
                         resolve: root.resolve
                         configure: root.configure
                         indicatorsRevealed: root.indicatorsRevealed
+                        revealMask: root.revealMasks[slot.index] || null
                         fixedRight: root.section === "right" || root.section === "centerBegin"
                     }
                 }

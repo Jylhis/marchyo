@@ -13,16 +13,12 @@ Item {
     property var activeOrder: []
     readonly property bool shown: root.implicitWidth > 0
 
-    function widgetState(widget): var {
+    // Reads `shown` only for a widget with no `indicatorActive`: the section's
+    // reveal mask depends on this, and an indicator's `shown` on the mask.
+    function widgetActive(widget): bool {
         if (!widget)
-            return {
-                shown: false,
-                active: false
-            };
-        return {
-            shown: widget.shown === true,
-            active: widget.indicatorActive !== undefined ? widget.indicatorActive : widget.shown
-        };
+            return false;
+        return widget.indicatorActive !== undefined ? widget.indicatorActive === true : widget.shown === true;
     }
 
     function cellWidth(cell): real {
@@ -33,12 +29,38 @@ Item {
         return widget && widget.shown ? widget.implicitWidth : 0;
     }
 
+    // The width a widget takes once revealed. A widget with no reveal state
+    // (no `indicatorAvailable`) only ever takes its shown width.
+    function naturalWidth(widget): real {
+        if (!widget)
+            return 0;
+        const on = widget.indicatorAvailable !== undefined ? widget.indicatorAvailable : widget.shown;
+        return on ? widget.implicitWidth : 0;
+    }
+
+    // Per-entry reveal permission from the section (Commons/IndicatorLayout
+    // revealMask); null allows every entry.
+    property var revealMask: null
+    function mayReveal(i): bool {
+        return !root.revealMask || root.revealMask[i] !== false;
+    }
+
+    // Inputs of the section's reveal mask. Neither depends on the reveal
+    // state, so the mask cannot feed back into itself.
+    readonly property var naturalWidths: {
+        const widths = [];
+        for (let i = 0; i < items.count; i++) {
+            const cell = items.itemAt(i) as Loader;
+            widths.push(root.naturalWidth(cell ? cell.item : null));
+        }
+        return widths;
+    }
+
     readonly property var activeFlags: {
         const active = [];
         for (let i = 0; i < items.count; i++) {
             const cell = items.itemAt(i) as Loader;
-            const state = root.widgetState(cell ? cell.item : null);
-            active.push(state.active);
+            active.push(root.widgetActive(cell ? cell.item : null));
         }
         return active;
     }
@@ -65,6 +87,8 @@ Item {
         Loader {
             required property var modelData
             required property int index
+            // Ui/BarIndicator reads the nearest ancestor's flag: this one.
+            readonly property bool indicatorsRevealed: root.indicatorsRevealed && root.mayReveal(index)
             property real slotWidth: root.desiredWidth(item)
             Behavior on slotWidth {
                 NumberAnimation {

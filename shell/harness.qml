@@ -225,6 +225,52 @@ ShellRoot {
             }
         }
 
+        // A side section bounded by `availableWidth`: one active and three
+        // inactive indicators of 30 px under a revealed bar with room for two
+        // and a half. The reveal must stop at the bound.
+        Component {
+            id: cIndicatorOn
+            BarIndicator {
+                implicitWidth: 30
+                indicatorActive: true
+            }
+        }
+        Component {
+            id: cIndicatorOff
+            BarIndicator {
+                implicitWidth: 30
+            }
+        }
+        Item {
+            x: 200
+            y: 160
+            width: 600
+            height: 28
+            property bool indicatorReveal: true
+
+            BarSection {
+                id: sectionBounded
+                section: "right"
+                availableWidth: 75
+                entriesOverride: [
+                    {
+                        id: "marchyo.caffeine"
+                    },
+                    {
+                        id: "marchyo.dnd"
+                    },
+                    {
+                        id: "marchyo.camera"
+                    },
+                    {
+                        id: "marchyo.mic"
+                    }
+                ]
+                resolve: id => id === "marchyo.dnd" ? cIndicatorOn : cIndicatorOff
+                configure: (item, entry) => {}
+            }
+        }
+
         // Assertions over the section above: widgets must actually RENDER, not
         // just load, and a slot hidden at load must reappear when its widget
         // turns shown (the theme-toggle regression). The Justfile check fails
@@ -299,6 +345,9 @@ ShellRoot {
                     fail("centerEnd does not start at the anchor's right edge");
                 if (sectionCenterBegin.width <= 0 || sectionCenterEnd.width <= 0)
                     fail("centre neighbours collapsed: begin=" + sectionCenterBegin.width + " end=" + sectionCenterEnd.width);
+                sectionBounded.ensurePolished();
+                if (Math.abs(sectionBounded.implicitWidth - 60) > 0.5)
+                    fail("bounded reveal: section is " + sectionBounded.implicitWidth + " wide, expected 60 of 75");
                 for (let i = 0; i < slots.length; i++) {
                     const md = slots[i].modelData;
                     console.log("ASSERT-INFO idx=" + i + " id=" + (md ? md.id : "?") + " slot.visible=" + slots[i].visible + " item.visible=" + shownOf(slots[i]));
