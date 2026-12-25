@@ -203,6 +203,7 @@ Entries before 2026-11 were reconstructed from git history (first commit 2025-09
 - A dropdown pick no longer overwrites the `value` binding of its parent.
 - A dropdown shows the parent's value again when the parent does not take the picked value, and drops a pick that leaves its options.
 - `marchyo reminder set` writes the history line before it creates the systemd timer, so a failed history write no longer leaves a timer behind that a retry duplicates.
+- `marchyo.performance.crash.sysrq` now sets `kernel.sysrq` at priority 900, so it wins over another module's `mkDefault` instead of failing evaluation.
 
 ### Security
 
