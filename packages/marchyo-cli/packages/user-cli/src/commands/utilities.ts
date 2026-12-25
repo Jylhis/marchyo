@@ -67,6 +67,12 @@ export async function runReminderSet(
   // (systemd user units get the profile PATH). Nanoseconds keep
   // same-second reminders from colliding on the unit name.
   const unit = `marchyo-reminder-${Date.now()}${String(process.hrtime()[1]).padStart(9, "0")}`;
+  // History first: a failed write leaves no timer, so a retry cannot create a second one.
+  await mkdir(stateDir(), { recursive: true });
+  const now = new Date();
+  const p = (n: number) => String(n).padStart(2, "0");
+  const stamp = `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())} ${p(now.getHours())}:${p(now.getMinutes())}`;
+  await appendFile(join(stateDir(), "reminders"), `${stamp} | ${delay} | ${msg}\n`);
   const code = await runArgv([
     "systemd-run",
     "--user",
@@ -88,12 +94,6 @@ export async function runReminderSet(
     err(rt, tr("utilities.systemdRunRejectedTheReminder", delay));
     return 1;
   }
-
-  await mkdir(stateDir(), { recursive: true });
-  const now = new Date();
-  const p = (n: number) => String(n).padStart(2, "0");
-  const stamp = `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())} ${p(now.getHours())}:${p(now.getMinutes())}`;
-  await appendFile(join(stateDir(), "reminders"), `${stamp} | ${delay} | ${msg}\n`);
   await notify("low", tr("utilities.reminderSet"), tr("utilities.in", delay, msg));
   ok(rt, tr("utilities.reminderIn", delay, msg));
   return 0;

@@ -1,0 +1,4 @@
+kind: Fixed
+body: |-
+  `marchyo reminder set` writes the history line before it creates the systemd timer, so a failed history write no longer leaves a timer behind that a retry duplicates.
+time: 2026-12-10T11:11:32.070729047Z
