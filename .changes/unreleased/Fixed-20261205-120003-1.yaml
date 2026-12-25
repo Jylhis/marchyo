@@ -1,0 +1,4 @@
+kind: Fixed
+body: |-
+  A dropdown pick no longer overwrites the `value` binding of its parent.
+time: 2026-12-05T12:00:03.000000000Z

@@ -200,6 +200,7 @@ Entries before 2026-11 were reconstructed from git history (first commit 2025-09
 - A runtime theme switch moves the icon theme to its installed light or dark sibling (`Papirus` and `Papirus-Dark`), so a dark build switched to light no longer keeps the dark icon set.
 - The bar's left and right groups stop at the centre group. Hovering a full bar reveals only the idle indicators that fit, and a layout that is too wide is clipped, so nothing is drawn over the clock.
 - Notification code detection no longer offers a reference number after `#` (such as `Order confirmation #482913`) as a verification code.
+- A dropdown pick no longer overwrites the `value` binding of its parent.
 
 ### Security
 
