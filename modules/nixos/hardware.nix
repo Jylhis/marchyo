@@ -28,8 +28,8 @@
   environment.systemPackages = lib.mkIf config.marchyo.desktop.enable [ pkgs.bluetui ];
 
   services = {
-    power-profiles-daemon.enable = lib.mkDefault true;
-    upower.enable = lib.mkDefault true;
+    power-profiles-daemon.enable = lib.mkDefault config.marchyo.desktop.enable;
+    upower.enable = lib.mkDefault config.marchyo.desktop.enable;
     thermald.enable = lib.mkDefault config.hardware.cpu.intel.updateMicrocode;
   };
 
