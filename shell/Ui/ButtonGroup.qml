@@ -9,7 +9,12 @@ FocusScope {
     id: root
 
     property var options: []
+    // The value the parent supplies. A pick does not assign it, so a parent
+    // binding stays alive; `chosen` is what the buttons show.
     property string value: ""
+    property string picked: ""
+    property bool hasPicked: false
+    readonly property string chosen: root.hasPicked ? root.picked : root.value
 
     signal changed(string value)
 
@@ -27,7 +32,7 @@ FocusScope {
 
     function indexOfValue(): int {
         for (let i = 0; i < root.options.length; i++)
-            if (root.valueOf(root.options[i]) === root.value)
+            if (root.valueOf(root.options[i]) === root.chosen)
                 return i;
         return -1;
     }
@@ -42,11 +47,22 @@ FocusScope {
     }
 
     function choose(v: string): void {
-        if (v === root.value)
+        if (v === root.chosen)
             return;
-        root.value = v;
+        root.picked = v;
+        root.hasPicked = true;
         root.changed(v);
+        Qt.callLater(root.settlePick);
     }
+
+    // After the parent handled `changed`, its value either became the pick
+    // (the local choice is redundant) or did not (the parent value shows).
+    function settlePick(): void {
+        if (root.hasPicked && root.value !== root.picked)
+            root.hasPicked = false;
+    }
+
+    onValueChanged: root.hasPicked = false
 
     Keys.onLeftPressed: e => root.step(-1)
     Keys.onRightPressed: e => root.step(1)
@@ -65,7 +81,7 @@ FocusScope {
 
                 Layout.fillWidth: true
                 text: root.labelOf(modelData)
-                selected: root.valueOf(modelData) === root.value
+                selected: root.valueOf(modelData) === root.chosen
                 focusable: false
                 bordered: true
                 onClicked: {
