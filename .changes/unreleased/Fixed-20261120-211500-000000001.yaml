@@ -1,0 +1,4 @@
+kind: Fixed
+body: |-
+  A key press or mouse movement turns a blanked display back on (`misc.key_press_enables_dpms` and `misc.mouse_move_enables_dpms`). The display stayed off when an idle inhibitor was released while the screen was blanked, because hypridle then skips the `on-resume` of its DPMS rule.
+time: 2026-11-20T21:15:00.000000000Z
