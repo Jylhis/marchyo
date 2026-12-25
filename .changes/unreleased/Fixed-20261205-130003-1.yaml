@@ -1,0 +1,4 @@
+kind: Fixed
+body: |-
+  A dropdown shows the parent's value again when the parent does not take the picked value, and drops a pick that leaves its options.
+time: 2026-12-05T13:00:03.000000000Z
