@@ -18,8 +18,8 @@ in
       colorScheme = lib.mkDefault (if runtimeTheme then null else colorScheme);
       gtk3.colorScheme = lib.mkIf runtimeTheme (lib.mkForce null);
       iconTheme = {
-        package = pkgs.adwaita-icon-theme;
-        name = "Adwaita";
+        package = pkgs.papirus-icon-theme.override { color = "bluegrey"; };
+        name = if colorScheme == "dark" then "Papirus-Dark" else "Papirus";
       };
       gtk3 = {
         bookmarks = [

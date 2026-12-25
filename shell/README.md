@@ -1009,7 +1009,7 @@ session-env quirks (the dev recipe exports the same pair):
   `modules/home/qt.nix` (Qt follows the live GTK surface), pinned for the
   shell process so a host overriding the session (e.g. back to `qt5ct`,
   which has no Qt6 plugin) can't break themed icon resolution; the `gtk3`
-  platform theme reads marchyo's own GTK settings (`Adwaita`).
+  platform theme reads marchyo's own GTK settings (`Papirus`).
 
 ### Tests
 

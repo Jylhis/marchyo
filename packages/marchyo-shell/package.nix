@@ -625,7 +625,7 @@ stdenvNoCC.mkDerivation {
     #     (e.g. a host overriding the session to qt5ct, which has no Qt6
     #     plugin; tray/notification themed icons would then resolve against
     #     hicolor and fail to load). The gtk3 platform theme reads marchyo's
-    #     own GTK settings (modules/home/gtk.nix: icon theme "Adwaita").
+    #     own GTK settings (modules/home/gtk.nix: icon theme "Papirus").
     makeWrapper ${lib.getExe quickshell} "$out/bin/marchyo-shell" \
       --add-flags "-p $out/share/marchyo/shell" \
       --set-default TZDIR /etc/zoneinfo \

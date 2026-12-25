@@ -47,6 +47,11 @@ in
     dconf.settings."org/gnome/desktop/interface" = {
       document-font-name = lib.mkDefault "${fonts.body} ${toString (fs.round 12 - 1)}";
       monospace-font-name = lib.mkDefault "${fonts.mono} ${toString (fs.round 12)}";
+      # GTK4's automatic mode hints at scale 1 and the CFF Fira Sans hints unevenly;
+      # fontconfig's settings do not reach GTK4.
+      font-rendering = lib.mkDefault "manual";
+      font-hinting = lib.mkDefault "none";
+      font-antialiasing = lib.mkDefault "grayscale";
     };
 
     # Read as text (not readFile of a derivation) to stay IFD-free, and so
