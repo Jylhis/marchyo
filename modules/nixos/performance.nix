@@ -56,7 +56,9 @@ in
     })
 
     (lib.mkIf (cfg.crash.sysrq != null) {
-      boot.kernel.sysctl."kernel.sysrq" = lib.mkDefault cfg.crash.sysrq;
+      # mkOverride 900 beats a mkDefault (1000) another module sets for
+      # kernel.sysrq; an explicit host definition still wins.
+      boot.kernel.sysctl."kernel.sysrq" = lib.mkOverride 900 cfg.crash.sysrq;
     })
 
     (lib.mkIf (cfg.mglruMinTtlMs != null) {

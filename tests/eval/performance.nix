@@ -60,7 +60,7 @@
       && lib.hasInfix "MemoryHigh=8G" unit.text
       && lib.hasInfix "MemoryMax=12G" unit.text;
 
-    # headless-tweaks-2: crash handling.
+    # headless-tweaks-2: crash handling. kernel.sysrq 180 must beat a mkDefault 1.
     headless-tweaks-2.eval-performance-crash =
       c:
       c.boot.kernel.sysctl."kernel.panic_on_oops" == 1
@@ -133,6 +133,9 @@
 
   refConfig = {
     headless-tweaks.marchyo.performance.disableMitigations = true;
+    # Another module's mkDefault on kernel.sysrq must lose to crash.sysrq;
+    # eval-performance-crash checks the value is 180.
+    headless-tweaks-2.boot.kernel.sysctl."kernel.sysrq" = lib.mkDefault 1;
     headless-tweaks-2.marchyo = {
       performance = {
         tuning.enable = true;
