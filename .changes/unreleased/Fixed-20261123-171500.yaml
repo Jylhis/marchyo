@@ -1,0 +1,4 @@
+kind: Fixed
+body: |-
+  A runtime theme switch moves the icon theme to its installed light or dark sibling (`Papirus` and `Papirus-Dark`), so a dark build switched to light no longer keeps the dark icon set.
+time: 2026-11-23T17:15:00.000000000Z

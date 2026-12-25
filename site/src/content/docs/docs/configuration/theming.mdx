@@ -131,7 +131,9 @@ dconf.settings."org/gnome/desktop/interface".font-hinting = "slight";
 
 The GTK icon theme is Papirus with blue-grey folders (`pkgs.papirus-icon-theme`
 with `color = "bluegrey"`): `Papirus-Dark` on the dark variant and `Papirus` on
-the light one (`modules/home/gtk.nix`). Papirus inherits breeze and hicolor for
+the light one (`modules/home/gtk.nix`). A runtime theme switch moves an icon
+theme with an installed `-Dark` sibling to the side that matches the new
+variant; a theme without one stays. Papirus inherits breeze and hicolor for
 icons it lacks. The cursor stays Adwaita. Override `gtk.iconTheme` in Home
 Manager to change it:
 
