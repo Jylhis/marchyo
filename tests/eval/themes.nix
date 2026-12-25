@@ -286,6 +286,17 @@ in
         hm.gtk.font.size == 24
         && hm.dconf.settings."org/gnome/desktop/interface".document-font-name == "Fira Sans 23"
         && hm.dconf.settings."org/gnome/desktop/interface".monospace-font-name == "IBM Plex Mono 24";
+
+      # GTK4 text renders unhinted grayscale: the three font rendering keys of
+      # modules/home/jylhis-theme.nix.
+      eval-theme-gtk-font-rendering =
+        cfg:
+        let
+          interface = cfg.home-manager.users.testuser.dconf.settings."org/gnome/desktop/interface";
+        in
+        interface.font-rendering == "manual"
+        && interface.font-hinting == "none"
+        && interface.font-antialiasing == "grayscale";
     };
 
     desktop-tweaks-3 = {
@@ -396,7 +407,7 @@ in
         gapsIn off == 0
         && gapsOut off == 0
         && !(appearanceJson off).gaps
-        && (appearanceJson off).iconTheme == "Adwaita"
+        && (appearanceJson off).iconTheme == "Papirus-Dark"
         && lib.hasPrefix "Fira Sans " (appearanceJson off).fontName
       ) "the default gaps, icon theme or font did not reach the hyprland gaps and appearance.json";
   };

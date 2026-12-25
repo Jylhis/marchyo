@@ -113,6 +113,35 @@ activation and rebuilds the cache when it changes
 (`marchyo.fonts.cleanUserCache`, default on); running apps pick the fonts up
 after a restart.
 
+### GTK font rendering
+
+GTK4 text renders unhinted with grayscale antialiasing. GTK4's automatic mode
+hints at scale 1, and Fira Sans (CFF outlines) hints unevenly there. Fontconfig
+settings do not reach GTK4, so Marchyo sets three dconf keys in
+`org/gnome/desktop/interface` (`modules/home/jylhis-theme.nix`):
+`font-rendering = "manual"`, `font-hinting = "none"` and
+`font-antialiasing = "grayscale"`. Each is a `lib.mkDefault`; override one in
+Home Manager:
+
+```nix
+dconf.settings."org/gnome/desktop/interface".font-hinting = "slight";
+```
+
+### Icon theme
+
+The GTK icon theme is Papirus with blue-grey folders (`pkgs.papirus-icon-theme`
+with `color = "bluegrey"`): `Papirus-Dark` on the dark variant and `Papirus` on
+the light one (`modules/home/gtk.nix`). Papirus inherits breeze and hicolor for
+icons it lacks. The cursor stays Adwaita. Override `gtk.iconTheme` in Home
+Manager to change it:
+
+```nix
+gtk.iconTheme = {
+  package = pkgs.papirus-icon-theme.override { color = "green"; };
+  name = "Papirus-Dark";
+};
+```
+
 ### Font size
 
 `marchyo.theme.fontScale` is a single multiplier that resizes **every** text
